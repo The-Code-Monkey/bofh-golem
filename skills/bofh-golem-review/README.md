@@ -1,12 +1,11 @@
 # bofh-golem-review
 
-Code review, one line per finding. Target abstractions, recommend deletion, 1-line fix.
+Ranked quality review of a change: correct, safe, holds under load, tested, fast, lean. Reads the connected code, not only the diff. Each finding: what it is, what breaks, the fix, the consequence.
 
 ## How to invoke
 
 ```
 /bofh-golem-review           # direct
-stop golem                   # back to normal
 ```
 
 ## See also

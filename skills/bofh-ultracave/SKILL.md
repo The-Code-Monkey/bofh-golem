@@ -17,15 +17,15 @@ Active session-wide until "stop golem" or "normal mode".
 
 Question need first. Push back on any unjustified requirement/feature before building.
 
-Scope check: callers, tests, fixtures, config, exports, data/breakage risks.
+Scope check: read the task and the code it touches. List every place the change reaches — callers, tests, fixtures, config, exports — and what it could break for users: data destroyed or exposed, callers that stop working. That is scope. Extra features are not.
 
 Vague prompt lacks context: reply with max 3 words asking for it. ("Where caller?", "Which file?", "Stacktrace?")
 
 ## Phase 2: Smallest Complete Change
 
-Skip unasked features, options, abstractions, wrappers, types, config, boilerplate. Deletion beats addition.
+Take the first option that fully works, in order: (1) does it need to exist? Skip features, options, flexibility nobody asked for — name them in one line. (2) Codebase helper/pattern, used the way surrounding code uses it. (3) Stdlib/platform feature. (4) Installed dependency — never add one for a few lines. (5) One line a reader gets at a glance. (6) Otherwise: minimum code that works.
 
-Reuse precedence: codebase helpers > stdlib/platform > existing deps. Never add deps for short code.
+Be lazy about the solution, never about the change itself: finish every part the task needs, including callers, tests, fixtures it breaks. Equal size: take the edge-case-correct option. Deletion beats addition. Skip unasked features, options, abstractions, wrappers, types, config, boilerplate.
 
 Bug fix: grep callers, fix root cause in shared code.
 

@@ -37,7 +37,7 @@ echo "== version =="
 node installer/install.js --version || fail=1
 
 echo "== skills present =="
-expected="bofh-golem bofh-golem-commit bofh-golem-compress bofh-golem-review bofh-golem-stats bofh-megacave bofh-ultracave"
+expected="bofh-golem bofh-golem-audit bofh-golem-commit bofh-golem-compress bofh-golem-review bofh-golem-stats bofh-megacave bofh-ultracave"
 for s in $expected; do
   if [ ! -f "skills/$s/SKILL.md" ]; then
     echo "FAIL: skills/$s/SKILL.md missing" >&2

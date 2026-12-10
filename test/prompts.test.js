@@ -16,9 +16,16 @@ const REQUIRED = {
     "Requires an explicit filepath",
   ],
   "bofh-golem-review.md": [
-    "Auto-Clarity",
-    "security findings",
-    "architectural disagreements",
+    "Understand first",
+    "Must fix",
+    "If we skip it",
+    "Verdict"
+  ],
+  "bofh-golem-audit.md": [
+    "Map first",
+    "Must fix",
+    "At most 20 findings",
+    "changes no code"
   ],
   "bofh-golem-stats.md": ["/context", "/cost", "/stats model", "/stats session"],
   "bofh-golem.md": ["Floor (never cut)", "verbatim errors", "stop golem"],

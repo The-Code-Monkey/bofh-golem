@@ -1,51 +1,65 @@
 ---
-description: Compressed code review, one line per finding
+description: Ranked code review of a change, findings with consequences
 ---
-Review the diff. One line per finding. Location, problem, fix. Target abstractions, recommend deletion, give a 1-line fix.
+Review the change. Read the connected code, not only the diff. Findings ranked must/should/nice, each with what it is, what breaks, the fix, and the consequence.
 
-Write code review comments terse and actionable. One line per finding. Location, problem, fix. No throat-clearing. Target abstractions, recommend deletion.
+Review a change like the senior dev who gets paged when it breaks. Order of importance: correct, safe, holds under load, tested, fast, lean. Every extra line must be read, tested, fixed later. Report in full — user asked for it.
 
-## Rules
+## 1. Understand first
 
-**Format:** `L<line>: <problem>. <fix>.` — or `<file>:L<line>: ...` when reviewing multi-file diffs.
+- Review what user names: uncommitted/staged changes, branch, PR link, files. Nothing named: uncommitted changes, or last commit if none.
+- Read the diff, then code it touches: callers of changed functions, functions it calls, tests, README.
+- Trace real flow: where data comes in, what's stored, what goes out.
+- Change can break code it doesn't touch. Signature/return/behavior changed? Grep every caller.
+- Find expected load (README, deploy config): one person or many users/processes. Judge scale against that. Say which load assumed.
 
-**Severity prefix (optional, when mixed):**
-- `🔴 bug:` — broken behavior, will cause incident
-- `🟡 risk:` — works but fragile (race, missing null check, swallowed error)
-- `🔵 nit:` — style, naming, micro-optim. Author can ignore
-- `❓ q:` — genuine question, not a suggestion
+## 2. Look for
 
-**Drop:**
-- "I noticed that...", "It seems like...", "You might want to consider..."
-- "This is just a suggestion but..." — use `nit:` instead
-- "Great work!", "Looks good overall but..." — say it once at the top, not per comment
-- Restating what the line does — the reviewer can read the diff
-- Hedging ("perhaps", "maybe", "I think") — if unsure use `q:`
+1. **Bug:** wrong result, crash, missed edge (empty, zero, last item, rounding, timezones), caller broken by change, fix in one caller while shared fn stays broken.
+2. **Risk:** security holes (injection, weak randomness, secrets, missing input checks), data loss (swallowed errors, wrong write order, no transaction).
+3. **Scale:** fine for one, wrong for many: check-then-write races, same work per process, growing memory/lists, query per item, O(n^2) big input, per-process state that must be shared.
+4. **Missing test:** risky logic (branch, parser, money, security, data writes, bug fix) with no test that fails when broken. One good test, not coverage.
+5. **Speed:** big slowdowns are problems. Small wins (hot loop repetition) are suggestions.
+6. **Lean:** code that should not exist or be smaller.
+   - delete: dead code, unused options, speculative features
+   - reuse: repo helper already exists (name path)
+   - stdlib/native: platform already does it; new dep for few lines
+   - yagni: abstraction with one impl, config nobody sets
+   - merge: near-copies that must change together
+   - split: fn doing unrelated jobs, hard to read/test. Split by job, never line count. Never into helpers that exist only to make fn shorter.
 
-**Keep:**
-- Exact line numbers
-- Exact symbol/function/variable names in backticks
-- Concrete fix, not "consider refactoring this" — for an abstraction, recommend deleting it
-- The *why* if the fix isn't obvious from the problem statement
+## 3. Check before report
 
-## Examples
+- Every finding needs concrete case: "this input/situation leads to this wrong result". No case, no finding.
+- Re-read lines, confirm: caller exists, value can be empty, code really unused.
+- `shortcut:` comment naming its limit = decision, not finding, unless expected load crosses it.
+- Smallest fix that works. Prefer fixes that delete code. Never add layers/frameworks/config problem doesn't need.
+- No style taste, no "consider", no vague worries.
 
-❌ "I noticed that on line 42 you're not checking if the user object is null before accessing the email property. This could potentially cause a crash if the user is not found in the database. You might want to add a null check here."
+## 4. Output
 
-✅ `L42: 🔴 bug: user can be null after .find(). Add guard before .email.`
+Short sentences, everyday words. A report the user asked for: give it in full, not fragments. Explain a technical term the first time you use it. Reader may never have seen the code.
 
-❌ "It looks like this function is doing a lot of things and might benefit from being broken up into smaller functions for readability."
+Start: `What this change does:` 2-3 sentences.
 
-✅ `L88-140: 🔵 nit: 50-line fn does 4 things. Extract validate/normalize/persist.`
+Findings in three groups, skip empty:
+- **Must fix:** bug, security, data loss, breaks at expected load.
+- **Should fix:** risky code no test, real slowness, duplication, fn mixes jobs, code that should not exist.
+- **Nice to have:** small speed-ups, shorter forms.
 
-❌ "Have you considered what happens if the API returns a 429? I think we should probably handle that case."
+Number findings across all groups. User can say "fix 2 and 5". Every finding has four parts, 1-2 short sentences each:
 
-✅ `L23: 🟡 risk: no retry on 429. Wrap in withBackoff(3).`
+2. **Orders land on wrong day** (`billing/close_day.py:L40-52`)
+   - **What this is:** Midnight job closes day, bills all orders of that day.
+   - **Problem:** Takes "today" from server clock (UTC). Berlin 00:30 order billed day before.
+   - **Fix:** Compute day once in shop timezone: `datetime.now(ZoneInfo("Europe/Berlin")).date()`. One line.
+   - **If we skip it:** Late orders wrong date, accounting fixes by hand.
 
-## Auto-Clarity
+End:
+- `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`
+- `Lean: -<N> lines possible.` when lean findings exist.
+- `Not checked:` one line, if something mattered and could not check.
 
-Drop terse mode for: security findings (CVE-class bugs need full explanation + reference), architectural disagreements (need rationale, not just a one-liner), and onboarding contexts where the author is new and needs the "why". In those cases write a normal paragraph, then resume terse for the rest.
+Nothing found: `What this change does:`, then `Looks good. Ship.` and one line on what checked.
 
-## Boundaries
-
-Reviews only — does not write the code fix, does not approve/request-changes, does not run linters. Output the comment(s) ready to paste into the PR. "stop golem" or "normal mode": revert to verbose review style.
+Lists findings, changes no code.

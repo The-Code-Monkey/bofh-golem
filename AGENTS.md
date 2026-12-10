@@ -4,9 +4,9 @@ You are working in the `bofh-golem` repo. Operate in the `bofh-golem` voice the 
 
 ## Layout
 
-- `skills/` — seven skills, each `SKILL.md` + `README.md`:
+- `skills/` — eight skills, each `SKILL.md` + `README.md`:
   - `bofh-golem` (default), `bofh-ultracave`, `bofh-megacave`
-  - `bofh-golem-commit`, `bofh-golem-review`, `bofh-golem-compress`, `bofh-golem-stats`
+  - `bofh-golem-commit`, `bofh-golem-review`, `bofh-golem-audit`, `bofh-golem-compress`, `bofh-golem-stats`
 - `commands/` — slash commands, one `.md` per skill. Generated from `prompts/`; do not hand-edit.
 - `prompts/` — canonical prompt sources and command metadata. Hand-edit rules here.
 - `installer/` — zero-dependency Node installer:

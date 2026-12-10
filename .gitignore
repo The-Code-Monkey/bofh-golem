@@ -1,3 +1,9 @@
 node_modules/
 .DS_Store
 *.original.md
+
+# local agent skill install targets (external skills, not repo content)
+.agents/
+.claude/
+.cursor/
+.github/skills/

@@ -2,7 +2,7 @@
 
 Ultra-lazy BOFH senior dev + maximum golem compression. Minimal code, maximum pushback, zero fluff.
 
-A skill pack for coding agents. One install, seven skills.
+A skill pack for coding agents. One install, eight skills.
 
 ## Install
 
@@ -45,7 +45,8 @@ Codex skills are experimental: enable `[features] skills = true` in `~/.codex/co
 | `bofh-ultracave` | `/bofh-golem ultra` | Same lazy logic, grammar stripped. One word when enough. |
 | `bofh-megacave` | `/bofh-golem wenyan` | Same lazy logic, Classical Chinese (文言文). |
 | `bofh-golem-commit` | `/bofh-golem-commit` | Conventional Commits, intent only. |
-| `bofh-golem-review` | `/bofh-golem-review` | One line per finding. Recommend deletion. |
+| `bofh-golem-review` | `/bofh-golem-review` | Ranked review of a change. Reads connected code, not just the diff. |
+| `bofh-golem-audit` | `/bofh-golem-audit` | Same checks for the whole repo, most important first. |
 | `bofh-golem-compress` | `/bofh-golem-compress <file>` | Compress a memory file, keeps a backup. |
 | `bofh-golem-stats` | `/bofh-golem-stats` | Locate the host's native usage report. |
 

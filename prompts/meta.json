@@ -44,11 +44,21 @@
       "skill": "bofh-golem-review",
       "command": "bofh-golem-review",
       "title": null,
-      "description": "Compressed code review - one line per finding. Target abstractions,\nrecommend deletion, give a 1-line fix. Use for /bofh-golem-review, \"review\nthis PR\", or \"review the diff\".",
-      "commandDescription": "Compressed code review, one line per finding",
-      "commandIntro": "Review the diff. One line per finding. Location, problem, fix. Target abstractions, recommend deletion, give a 1-line fix.",
+      "description": "Ranked quality review of a change: correct, safe, tested, fast, lean. Reads\nthe connected code, not only the diff. Each finding says what it is, what\nbreaks, the fix, and the consequence. Use for /bofh-golem-review, \"review\nthis PR\", or \"review the diff\".",
+      "commandDescription": "Ranked code review of a change, findings with consequences",
+      "commandIntro": "Review the change. Read the connected code, not only the diff. Findings ranked must/should/nice, each with what it is, what breaks, the fix, and the consequence.",
       "disableModelInvocation": false,
       "body": ["review.md"]
+    },
+    {
+      "skill": "bofh-golem-audit",
+      "command": "bofh-golem-audit",
+      "title": null,
+      "description": "Ranked quality audit of a whole repo: bugs, security, real load, risky code\nwithout tests, slow paths, what to delete, merge or split. Findings ranked\nand explained. Trigger: /bofh-golem-audit.",
+      "commandDescription": "Ranked quality audit of the whole repo, most important first",
+      "commandIntro": "Audit the repo. Map entry points and data flows first, then rank findings must/should/nice, each with what it is, what breaks, the fix, and the consequence.",
+      "disableModelInvocation": false,
+      "body": ["audit.md"]
     },
     {
       "skill": "bofh-golem-compress",
